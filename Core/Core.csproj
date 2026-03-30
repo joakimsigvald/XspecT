@@ -24,15 +24,14 @@
 		<PackageIcon>icon.png</PackageIcon>
 		<PackageReleaseNotes>
 			Add constraint/transform as default to any type in a continuation with `Given` or `And`,
-			ex: `Given'int'(i => i > 0 ? i : -i).And'byte'(b => b % 2 == 0 ? b : 2 * b)`
+			ex: `Given'int'(i =&gt; i &gt; 0 ? i : -i).And'byte'(b =&gt; b % 2 == 0 ? b : 2 * b)`
 			Added assert Uppercase and Lowercase to `IsString`, ex: `The'string'().Is().Uppercase()`
 		</PackageReleaseNotes>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 	</PropertyGroup>
 	<ItemGroup>
-		<PackageReference Include="AutoFixture" Version="5.0.0-preview0012" />
 		<PackageReference Include="Moq" Version="4.20.72" />
-		<PackageReference Include="Moq.AutoMock" Version="3.6.1" />
+		<PackageReference Include="Moq.AutoMock" Version="4.0.1" />
 		<PackageReference Include="xunit" Version="2.9.3" />
 		<None Include="..\README.md" Pack="true" PackagePath="\" />
 		<None Include="..\TODO.txt" Pack="true" PackagePath="\" />

@@ -110,6 +110,7 @@ public interface IGivenContinuation<TSUT, TResult>
     /// </summary>
     /// <typeparam name="TValue"></typeparam>
     /// <returns></returns>
+    [Obsolete("All values of the same or equivalent types are guaranteed to be unique, within a test run")]
     IGivenTestPipeline<TSUT, TResult> Unique<TValue>();
 
     /// <summary>

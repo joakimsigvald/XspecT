@@ -1,6 +1,4 @@
-﻿using AutoFixture;
-using AutoFixture.Kernel;
-using Moq;
+﻿using Moq;
 using Moq.AutoMock;
 using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
@@ -10,23 +8,18 @@ namespace XspecT.Internal.TestData;
 internal class TestDataGenerator
 {
     private readonly AutoMocker _mocker;
-    private readonly Fixture _fixture;
-    private readonly Fixture _defaultFixture;
+    private readonly DataGenerator _generator;
+    private readonly DataGenerator _defaultGenerator;
     private readonly ConcurrentBag<Type> _usages = [];
 
-    internal TestDataGenerator(Fixture fixture, AutoMocker mocker)
+    internal TestDataGenerator(DataGenerator fixture, AutoMocker mocker)
     {
         _mocker = mocker;
-        _fixture = fixture;
-        _defaultFixture = CreateDefaultFixture();
+        _generator = fixture;
+        _defaultGenerator = CreateDefaultFixture();
     }
 
-    private static Fixture CreateDefaultFixture()
-    {
-        Fixture fixture = new() { RepeatCount = 0 };
-        new SupportMutableValueTypesCustomization().Customize(fixture);
-        return fixture;
-    }
+    private static DataGenerator CreateDefaultFixture() => new();
 
     internal TValue Create<TValue>()
         => typeof(TValue).IsInterface ? _mocker.Get<TValue>() : CreateValue<TValue>();
@@ -63,7 +56,7 @@ internal class TestDataGenerator
     {
         try
         {
-            return _fixture.Create(type, new SpecimenContext(_fixture));
+            return _generator.Create(type);
         }
         catch (Exception ex)
         {
@@ -75,7 +68,7 @@ internal class TestDataGenerator
     {
         try
         {
-            return _defaultFixture.Create(type, new SpecimenContext(_defaultFixture));
+            return _defaultGenerator.Create(type);
         }
         catch (Exception ex)
         {
@@ -87,7 +80,7 @@ internal class TestDataGenerator
     {
         try
         {
-            return _fixture.Create<TValue>();
+            return _generator.Create<TValue>();
         }
         catch (Exception ex)
         {

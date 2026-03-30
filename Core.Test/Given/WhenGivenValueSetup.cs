@@ -1,5 +1,4 @@
-﻿using AutoFixture;
-using XspecT.Assert;
+﻿using XspecT.Assert;
 using XspecT.Test.TestData;
 
 namespace XspecT.Test.Given;

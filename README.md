@@ -1,7 +1,7 @@
 ﻿# XspecT — Fluent, specification-style unit testing for .NET
 
 XspecT is a fluent, specification-oriented testing framework for .NET that builds on xUnit.
-It follows the Given–When–Then pattern and integrates seamlessly with Moq, AutoMock, and AutoFixture.
+It follows the Given–When–Then pattern and integrates seamlessly with Moq and AutoMock.
 Tests run on the standard xUnit runner and can live side by side with existing xUnit tests.
 
 Whether you are new to unit testing or an experienced practitioner, XspecT helps you express test intent clearly by removing boilerplate, enforcing structure, and generating readable failure descriptions.
@@ -227,8 +227,8 @@ For collections of generated values:
 For auto-generated values that are not intended to be referenced again:
 `Any`, `Another`
 
-**Ensuring uniqueness**
-To guarantee that different mentions of the same type resolve to distinct values, the `Unique<T>` helper may be used.
+**Uniqueness**
+All values of the same or equivalent types are guaranteed to be unique within a test run.
 
 ### 3.2 Tags
 

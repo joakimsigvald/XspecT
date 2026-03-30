@@ -1,13 +1,23 @@
-﻿using AutoFixture.Kernel;
-using System.Reflection;
+﻿namespace XspecT.Internal.TestData;
 
-namespace XspecT.Internal.TestData;
-
-internal class DefaultValueCustomization(DataProvider _context) : ISpecimenBuilder
+internal class DefaultValueCustomization(DataProvider _context) : IDefaultProvider
 {
-    public object Create(object request, ISpecimenContext context)
-        => request is Type type && _context.TryGetDefault(type, out var val)
-            || request is PropertyInfo prop && _context.TryGetDefault(prop.PropertyType, out val)
-        ? val!
-        : new NoSpecimen();
+    public bool TryGetDefault(Type type, out object? val)
+    {
+        if (_context.TryGetDefault(type, out val))
+            return true;
+
+        if (type.IsInterface)
+        {
+            var (instance, found) = _context.Use(type);
+            try
+            {
+                val = found ? instance! : _context.GetMock(type).Object;
+                return true;
+            }
+            catch { }
+        }
+        val = null;
+        return false;
+    }
 }

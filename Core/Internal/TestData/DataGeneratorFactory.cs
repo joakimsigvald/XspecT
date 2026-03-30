@@ -1,5 +1,4 @@
-﻿using AutoFixture;
-using Moq;
+﻿using Moq;
 using Moq.AutoMock;
 using Moq.AutoMock.Resolvers;
 
@@ -7,14 +6,8 @@ namespace XspecT.Internal.TestData;
 
 internal static class DataGeneratorFactory
 {
-    internal static Fixture CreateAutoFixture(this DataProvider context)
-    {
-        Fixture fixture = new() { RepeatCount = 0 };
-        fixture.Customizations.Add(new DefaultValueCustomization(context));
-        fixture.Customizations.Add(new InterfaceCustomization(context));
-        new SupportMutableValueTypesCustomization().Customize(fixture);
-        return fixture;
-    }
+    internal static DataGenerator CreateDataGenerator(this DataProvider context)
+        => new(new DefaultValueCustomization(context));
 
     internal static AutoMocker CreateAutoMocker(this DataProvider context)
     {

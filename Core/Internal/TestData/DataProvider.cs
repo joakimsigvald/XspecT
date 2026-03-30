@@ -11,7 +11,7 @@ internal class DataProvider
     private readonly TestDataGenerator _testDataGenerator;
     private readonly Dictionary<Type, Func<object, object>> _defaultSetups = [];
 
-    public DataProvider() => _testDataGenerator = new(this.CreateAutoFixture(), this.CreateAutoMocker());
+    public DataProvider() => _testDataGenerator = new(this.CreateDataGenerator(), this.CreateAutoMocker());
 
     internal (object? val, bool found) Retrieve(Type type, int index = 0)
         => _numberedMentions.TryGetValue(type, out var map)
